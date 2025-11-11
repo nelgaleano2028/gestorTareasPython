@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h2>Lista de Tareas</h2>
+        <a href="{{ url_for('agregar_tarea') }}" class="btn btn-primary">+ Nueva Tarea</a>
+    </div>
+    <div class="card-body">
+        {% if tareas %}
+            {% for tarea in tareas %}
+            <div class="card task-card {% if tarea.completada %}completed{% endif %}">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title task-title">{{ tarea.titulo }}</h5>
+                            {% if tarea.descripcion %}
+                            <p class="card-text text-muted">{{ tarea.descripcion }}</p>
+                            {% endif %}
+                            <small class="text-muted">Creada: {{ tarea.fecha_creacion }}</small>
+                        </div>
+                        <div class="btn-group ms-3">
+                            <a href="{{ url_for('completar_tarea', tarea_id=tarea.id) }}" 
+                               class="btn btn-sm {% if tarea.completada %}btn-warning{% else %}btn-success{% endif %}">
+                                {% if tarea.completada %}↩ Desmarcar{% else %}✓ Completar{% endif %}
+                            </a>
+                            <a href="{{ url_for('eliminar_tarea', tarea_id=tarea.id) }}" 
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('¿Estás seguro de eliminar esta tarea?')">
+                                🗑 Eliminar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="text-center py-5">
+                <p class="text-muted">No hay tareas aún. <a href="{{ url_for('agregar_tarea') }}">Agrega una nueva tarea</a></p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
