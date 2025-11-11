@@ -1,15 +1,16 @@
 # 📋 Gestor de Tareas
 
-Una aplicación web simple para gestionar tareas desarrollada con Flask. Permite crear, completar y eliminar tareas de manera intuitiva.
+Una aplicación web simple para gestionar tareas desarrollada con Flask. Permite crear, editar, completar y eliminar tareas de manera intuitiva.
 
 ## ✨ Características
 
 - ✅ **Agregar tareas**: Crea nuevas tareas con título y descripción opcional
+- ✅ **Editar tareas**: Modifica el título y descripción de tareas existentes
 - ✅ **Completar/Desmarcar tareas**: Marca tareas como completadas o vuelve a marcarlas como pendientes
 - ✅ **Eliminar tareas**: Elimina tareas que ya no necesitas
 - ✅ **Interfaz moderna**: Diseño responsive con Bootstrap 5
 - ✅ **Mensajes flash**: Notificaciones de éxito y error para las acciones realizadas
-- ✅ **Fechas de creación**: Cada tarea incluye la fecha y hora de creación
+- ✅ **Fechas de creación y actualización**: Cada tarea incluye la fecha y hora de creación, y se registra cuando se actualiza
 
 ## 🛠️ Tecnologías Utilizadas
 
@@ -55,6 +56,7 @@ Una aplicación web simple para gestionar tareas desarrollada con Flask. Permite
 
 3. **Comienza a gestionar tus tareas**:
    - Haz clic en "Nueva Tarea" para agregar una tarea
+   - Usa el botón "Editar" para modificar una tarea existente
    - Usa el botón "Completar" para marcar tareas como completadas
    - Usa el botón "Eliminar" para eliminar tareas
 
@@ -69,7 +71,8 @@ gestorTareas/
 ├── templates/            # Plantillas HTML
 │   ├── base.html         # Plantilla base
 │   ├── index.html        # Página principal (lista de tareas)
-│   └── agregar.html      # Formulario para agregar tareas
+│   ├── agregar.html      # Formulario para agregar tareas
+│   └── editar.html       # Formulario para editar tareas
 └── static/               # Archivos estáticos
     └── style.css         # Estilos CSS personalizados
 ```

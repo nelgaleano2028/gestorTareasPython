@@ -53,5 +53,26 @@ def eliminar_tarea(tarea_id):
     flash('Tarea eliminada', 'success')
     return redirect(url_for('index'))
 
+@app.route('/editar/<int:tarea_id>', methods=['GET', 'POST'])
+def editar_tarea(tarea_id):
+    """Editar una tarea"""
+    tarea = next((t for t in tareas if t['id'] == tarea_id), None)
+    if not tarea:
+        flash('Tarea no encontrada', 'error')
+        return redirect(url_for('index'))
+    
+    if request.method == 'POST':
+        titulo = request.form.get('titulo')
+        descripcion = request.form.get('descripcion', '')
+        if titulo:
+            tarea['titulo'] = titulo
+            tarea['descripcion'] = descripcion
+            tarea['fecha_actualizacion'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+            flash('Tarea actualizada', 'success')
+            return redirect(url_for('index'))
+        else:   
+            flash('El título es requerido', 'error')
+    return render_template('editar.html', tarea=tarea)
+
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)

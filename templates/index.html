@@ -18,11 +18,19 @@
                             <p class="card-text text-muted">{{ tarea.descripcion }}</p>
                             {% endif %}
                             <small class="text-muted">Creada: {{ tarea.fecha_creacion }}</small>
+                            <br>
+                            {% if tarea.fecha_actualizacion %}
+                            <small class="text-muted">Actualizada: {{ tarea.fecha_actualizacion }}</small>
+                            {% endif %}
                         </div>
                         <div class="btn-group ms-3">
                             <a href="{{ url_for('completar_tarea', tarea_id=tarea.id) }}" 
                                class="btn btn-sm {% if tarea.completada %}btn-warning{% else %}btn-success{% endif %}">
                                 {% if tarea.completada %}↩ Desmarcar{% else %}✓ Completar{% endif %}
+                            </a>
+                            <a href="{{ url_for('editar_tarea', tarea_id=tarea.id) }}" 
+                               class="btn btn-sm btn-primary">
+                                ✏ Editar
                             </a>
                             <a href="{{ url_for('eliminar_tarea', tarea_id=tarea.id) }}" 
                                class="btn btn-sm btn-danger"
