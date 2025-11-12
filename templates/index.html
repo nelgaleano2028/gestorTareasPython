@@ -28,15 +28,21 @@
                                class="btn btn-sm {% if tarea.completada %}btn-warning{% else %}btn-success{% endif %}">
                                 {% if tarea.completada %}↩ Desmarcar{% else %}✓ Completar{% endif %}
                             </a>
+
                             <a href="{{ url_for('editar_tarea', tarea_id=tarea.id) }}" 
-                               class="btn btn-sm btn-primary">
+                               class="btn btn-sm btn-primary {% if tarea.completada %} disabled {% else %}btn-primary{% endif %}">
                                 ✏ Editar
                             </a>
-                            <a href="{{ url_for('eliminar_tarea', tarea_id=tarea.id) }}" 
-                               class="btn btn-sm btn-danger"
-                               onclick="return confirm('¿Estás seguro de eliminar esta tarea?')">
+
+                            <button type="button"
+                                    class="btn btn-sm btn-danger {% if tarea.completada %} disabled {% else %}btn-danger{% endif %}"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#confirmDeleteModal"
+                                    data-task-id="{{ tarea.id }}"
+                                    data-task-title="{{ tarea.titulo }}"
+                                    data-delete-url="{{ url_for('eliminar_tarea', tarea_id=tarea.id) }}">
                                 🗑 Eliminar
-                            </a>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -49,4 +55,43 @@
         {% endif %}
     </div>
 </div>
+
+<!-- Modal de confirmación para eliminar -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmDeleteModalLabel">Confirmar eliminación</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmDeleteMessage">¿Seguro que quieres eliminar esta tarea?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form id="confirmDeleteForm" method="POST" class="d-inline">
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const confirmDeleteModal = document.getElementById('confirmDeleteModal');
+    if (confirmDeleteModal) {
+        confirmDeleteModal.addEventListener('show.bs.modal', event => {
+            const button = event.relatedTarget;
+            const taskId = button.getAttribute('data-task-id');
+            const taskTitle = button.getAttribute('data-task-title');
+            const deleteUrl = button.getAttribute('data-delete-url');
+
+            const message = confirmDeleteModal.querySelector('#confirmDeleteMessage');
+            message.textContent = `¿Seguro que quieres eliminar la tarea "${taskTitle}"?`;
+
+            const form = confirmDeleteModal.querySelector('#confirmDeleteForm');
+            form.action = deleteUrl;
+        });
+    }
+</script>
 {% endblock %}

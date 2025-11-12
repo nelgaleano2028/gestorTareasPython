@@ -45,7 +45,7 @@ def completar_tarea(tarea_id):
             break
     return redirect(url_for('index'))
 
-@app.route('/eliminar/<int:tarea_id>')
+@app.route('/eliminar/<int:tarea_id>', methods=['POST'])
 def eliminar_tarea(tarea_id):
     """Eliminar una tarea"""
     global tareas
